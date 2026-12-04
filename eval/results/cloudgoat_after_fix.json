@@ -3,8 +3,8 @@
   "files": 253,
   "parse_errors": [],
   "seconds": {
-    "cloudgate": 0.54,
-    "checkov": 6.07
+    "cloudgate": 0.73,
+    "checkov": 6.4
   },
   "totals": {
     "cloudgate": 113,

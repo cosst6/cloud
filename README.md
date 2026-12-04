@@ -74,6 +74,7 @@ python -m cloudgate path/to/terraform                 # readable report
 python -m cloudgate . --format sarif --output r.sarif  # for GitHub code scanning
 python -m cloudgate . --fail-on critical --skip CG008  # tune strictness
 python -m pytest -q tests                              # run the tests
+# Install Checkov (for eval/) in its own virtualenv: it ships a fork of the same HCL parser.
 bash deploy/simulate.sh                                # deploy to a simulated AWS (needs Terraform + moto)
 ```
 

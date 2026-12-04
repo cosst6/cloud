@@ -1,0 +1,42 @@
+name: real AWS plan (manual)
+
+# Runs only when you click "Run workflow" in the Actions tab.
+# Logs in to AWS with short-lived OIDC tokens: no access keys stored anywhere.
+# `terraform plan` only READS from AWS and creates nothing, so it costs nothing.
+# Setup (once): see "Run it on real AWS" in README.md.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write   # needed to ask GitHub for the OIDC token
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Gate first
+        run: python -m cloudgate examples/secure --fail-on high
+      - name: Log in to AWS (OIDC, no stored keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Who am I (proves the login worked)
+        run: aws sts get-caller-identity --query Arn --output text
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - name: terraform plan (read-only)
+        working-directory: examples/secure
+        env:
+          TF_VAR_db_password: ${{ github.run_id }}-plan-only-not-a-real-password
+        run: |
+          terraform init -input=false
+          terraform plan -input=false -lock=false

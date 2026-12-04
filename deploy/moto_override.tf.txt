@@ -1,0 +1,28 @@
+# Copied in as moto_override.tf by simulate.sh. Terraform merges *_override.tf
+# files into the provider block, pointing every AWS service at the local simulator.
+provider "aws" {
+  region                      = "us-east-1"
+  access_key                  = "testing"
+  secret_key                  = "testing"
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+  s3_use_path_style           = true
+
+  endpoints {
+    cloudtrail = "http://localhost:__PORT__"
+    ec2        = "http://localhost:__PORT__"
+    iam        = "http://localhost:__PORT__"
+    kms        = "http://localhost:__PORT__"
+    rds        = "http://localhost:__PORT__"
+    s3         = "http://localhost:__PORT__"
+    sts        = "http://localhost:__PORT__"
+  }
+}
+
+# The simulator (moto) does not understand the short request name that
+# Terraform's AWS library uses for CloudTrail, so the trail is skipped here only.
+# On real AWS it is created normally.
+resource "aws_cloudtrail" "main" {
+  count = 0
+}

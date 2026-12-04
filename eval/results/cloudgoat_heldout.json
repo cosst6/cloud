@@ -1,0 +1,193 @@
+{
+  "path": "/tmp/cloudgoat/cloudgoat/scenarios/aws",
+  "files": 253,
+  "parse_errors": [],
+  "seconds": {
+    "cloudgate": 0.6,
+    "checkov": 5.74
+  },
+  "totals": {
+    "cloudgate": 112,
+    "checkov": 73,
+    "both": 60
+  },
+  "per_rule": {
+    "CG001": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG002": {
+      "cloudgate": 5,
+      "checkov": 5,
+      "both": 5,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG003": {
+      "cloudgate": 3,
+      "checkov": 4,
+      "both": 3,
+      "only_cloudgate": [],
+      "only_checkov": [
+        "aws_s3_bucket_policy.flag_bucket_policy"
+      ]
+    },
+    "CG004": {
+      "cloudgate": 0,
+      "checkov": 9,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": [
+        "aws_security_group.cg-ec2-ssh-security-group",
+        "aws_security_group.dev_sg",
+        "aws_security_group.ec2",
+        "aws_security_group.ec2_security_group",
+        "aws_security_group.ec2_server",
+        "aws_security_group.ec2_ssh",
+        "aws_security_group.glue",
+        "aws_security_group.sg",
+        "aws_security_group.web_app_sg"
+      ]
+    },
+    "CG005": {
+      "cloudgate": 0,
+      "checkov": 1,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": [
+        "aws_security_group.glue"
+      ]
+    },
+    "CG006": {
+      "cloudgate": 5,
+      "checkov": 5,
+      "both": 5,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG007": {
+      "cloudgate": 6,
+      "checkov": 6,
+      "both": 4,
+      "only_cloudgate": [
+        "aws_iam_user_policy.manager_manage_access_keys",
+        "aws_iam_user_policy.web_manager_role_policy"
+      ],
+      "only_checkov": [
+        "aws_iam_policy.admin_user_policy",
+        "aws_iam_policy.ec2_mighty_policy"
+      ]
+    },
+    "CG008": {
+      "cloudgate": 46,
+      "checkov": 5,
+      "both": 5,
+      "only_cloudgate": [
+        "aws_iam_policy_attachment.user_sqs_full_access",
+        "aws_iam_user_policy.admin_assume_role",
+        "aws_iam_user_policy.cg-david-policy",
+        "aws_iam_user_policy.dev_ec2_mgmt_assume",
+        "aws_iam_user_policy.dev_ec2_permissions",
+        "aws_iam_user_policy.developer_manage_view_secrets",
+        "aws_iam_user_policy.flag2_inline_policy",
+        "aws_iam_user_policy.glue_management_policy",
+        "aws_iam_user_policy.initial_user_policy",
+        "aws_iam_user_policy.lambda_user_policy",
+        "aws_iam_user_policy.manager_manage_access_keys",
+        "aws_iam_user_policy.manager_tag_resources",
+        "aws_iam_user_policy.secrets_manager_user_policy",
+        "aws_iam_user_policy.sns_user_policy",
+        "aws_iam_user_policy.sqs_scenario_assumed_role",
+        "aws_iam_user_policy.standard_user",
+        "aws_iam_user_policy.start_user_policy",
+        "aws_iam_user_policy.user1",
+        "aws_iam_user_policy.user2",
+        "aws_iam_user_policy.web_manager_role_policy",
+        "aws_iam_user_policy.web_manager_s3_policy",
+        "aws_iam_user_policy_attachment.admin_iam_read",
+        "aws_iam_user_policy_attachment.admin_user_policy_attach",
+        "aws_iam_user_policy_attachment.bob_base_permissions",
+        "aws_iam_user_policy_attachment.bob_managed_attach",
+        "aws_iam_user_policy_attachment.chris_attachment",
+        "aws_iam_user_policy_attachment.dev_user_policy_attach",
+        "aws_iam_user_policy_attachment.low_priv_policy_attach",
+        "aws_iam_user_policy_attachment.low_priv_user_lambda_attachment",
+        "aws_iam_user_policy_attachment.low_priv_user_s3_attachment",
+        "aws_iam_user_policy_attachment.manager_iam_read",
+        "aws_iam_user_policy_attachment.raynor_attachment",
+        "aws_iam_user_policy_attachment.s3_put_object",
+        "aws_iam_user_policy_attachment.secondary_policy_attach",
+        "aws_iam_user_policy_attachment.shepard",
+        "aws_iam_user_policy_attachment.solus",
+        "aws_iam_user_policy_attachment.starting_user_bedrock_policy_attachment",
+        "aws_iam_user_policy_attachment.starting_user_deployment_policy_attachment",
+        "aws_iam_user_policy_attachment.starting_user_iam_policy_attachment",
+        "aws_iam_user_policy_attachment.user_rds_full_access",
+        "aws_iam_user_policy_attachment.wrex"
+      ],
+      "only_checkov": []
+    },
+    "CG009": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG010": {
+      "cloudgate": 26,
+      "checkov": 17,
+      "both": 17,
+      "only_cloudgate": [
+        "aws_instance.cg-dev-ec2",
+        "aws_instance.cg-ruse-ec2",
+        "aws_instance.cg-ubuntu-ec2",
+        "aws_instance.ec2-vulnerable-proxy-server",
+        "aws_instance.flag_shop_server",
+        "aws_instance.linux_ec2",
+        "aws_instance.super_critical_security_server",
+        "aws_instance.ubuntu",
+        "aws_instance.ubuntu_ec2"
+      ],
+      "only_checkov": []
+    },
+    "CG011": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG012": {
+      "cloudgate": 19,
+      "checkov": 19,
+      "both": 19,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG013": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG014": {
+      "cloudgate": 2,
+      "checkov": 2,
+      "both": 2,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG015": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    }
+  }
+}

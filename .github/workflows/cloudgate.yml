@@ -1,0 +1,62 @@
+name: cloudgate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write   # lets the SARIF report show up under Security > Code scanning
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit tests (every rule, bad + good examples)
+        run: python -m pytest -q tests
+      - name: The insecure example must be blocked
+        run: |
+          if python -m cloudgate examples/insecure; then
+            echo "cloudgate should have failed on examples/insecure"; exit 1
+          fi
+
+  gate:
+    # The real gate: blocks a pull request that adds high or critical problems.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Scan (SARIF report)
+        run: python -m cloudgate examples/secure --format sarif --output cloudgate.sarif --fail-on never
+      - name: Upload to GitHub code scanning
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: cloudgate.sarif
+          category: cloudgate
+      - name: Fail on high or critical
+        run: python -m cloudgate examples/secure --fail-on high
+
+  simulated-deploy:
+    # Deploys the secure example to a simulated AWS (moto): no account, no cost.
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - run: pip install -r requirements.txt "moto[server]"
+      - run: bash deploy/simulate.sh

@@ -1,0 +1,123 @@
+{
+  "path": "/tmp/terragoat/terraform/aws",
+  "files": 14,
+  "parse_errors": [],
+  "seconds": {
+    "cloudgate": 0.12,
+    "checkov": 3.55
+  },
+  "totals": {
+    "cloudgate": 24,
+    "checkov": 23,
+    "both": 23
+  },
+  "per_rule": {
+    "CG001": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG002": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG003": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG004": {
+      "cloudgate": 1,
+      "checkov": 1,
+      "both": 1,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG005": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG006": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG007": {
+      "cloudgate": 1,
+      "checkov": 1,
+      "both": 1,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG008": {
+      "cloudgate": 1,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [
+        "aws_iam_user_policy.userpolicy"
+      ],
+      "only_checkov": []
+    },
+    "CG009": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG010": {
+      "cloudgate": 14,
+      "checkov": 14,
+      "both": 14,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG011": {
+      "cloudgate": 1,
+      "checkov": 1,
+      "both": 1,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG012": {
+      "cloudgate": 2,
+      "checkov": 2,
+      "both": 2,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG013": {
+      "cloudgate": 3,
+      "checkov": 3,
+      "both": 3,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG014": {
+      "cloudgate": 0,
+      "checkov": 0,
+      "both": 0,
+      "only_cloudgate": [],
+      "only_checkov": []
+    },
+    "CG015": {
+      "cloudgate": 1,
+      "checkov": 1,
+      "both": 1,
+      "only_cloudgate": [],
+      "only_checkov": []
+    }
+  }
+}
